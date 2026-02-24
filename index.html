@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>צור קשר | T-I-E</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background decoration -->
+  <div class="bg-blob bg-blob--1"></div>
+  <div class="bg-blob bg-blob--2"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo__text">T-I-E</span>
+      </div>
+      <nav class="site-nav">
+        <a href="#">בית</a>
+        <a href="#">שירותים</a>
+        <a href="#" class="active">צור קשר</a>
+      </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- Left panel — info -->
+      <aside class="info-panel">
+        <div class="info-panel__inner">
+          <span class="info-panel__eyebrow">אנחנו כאן בשבילך</span>
+          <h1 class="info-panel__title">דברו איתנו</h1>
+          <p class="info-panel__body">
+            יש לכם שאלה, רעיון או רוצים לשמוע עוד? מלאו את הטופס ונחזור אליכם
+            בהקדם האפשרי.
+          </p>
+
+          <ul class="contact-details">
+            <li class="contact-details__item">
+              <span class="contact-details__icon">📍</span>
+              <span>תל אביב, ישראל</span>
+            </li>
+            <li class="contact-details__item">
+              <span class="contact-details__icon">📞</span>
+              <span>03-000-0000</span>
+            </li>
+            <li class="contact-details__item">
+              <span class="contact-details__icon">✉️</span>
+              <span>info@t-i-e.co.il</span>
+            </li>
+          </ul>
+
+          <div class="social-links">
+            <a href="#" class="social-links__link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452H17V14.88c0-1.328-.024-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.557V8.998h3.33v1.532h.046c.464-.876 1.598-1.8 3.29-1.8 3.518 0 4.167 2.315 4.167 5.325v6.397zM5.337 7.433c-1.073 0-1.94-.869-1.94-1.94s.867-1.94 1.94-1.94c1.07 0 1.938.869 1.938 1.94s-.868 1.94-1.938 1.94zm1.67 13.019H3.666V8.998H7.007v11.454zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="#" class="social-links__link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.403 18.627 0 12 0S0 5.403 0 12.073c0 6.027 4.388 11.024 10.125 11.927v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.874v2.25h3.328l-.532 3.49h-2.796v8.437C19.612 23.097 24 18.1 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right panel — form -->
+      <section class="form-panel">
+
+        <!-- Success state (hidden by default) -->
+        <div class="success-state" id="successState" hidden>
+          <div class="success-state__icon">✅</div>
+          <h2 class="success-state__title">ההודעה נשלחה!</h2>
+          <p class="success-state__body">תודה שפנית אלינו. נחזור אליך בהקדם.</p>
+          <button class="btn btn--secondary" id="resetBtn">שלח הודעה נוספת</button>
+        </div>
+
+        <!-- The form -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <h2 class="form-panel__title">שלחו לנו הודעה</h2>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" for="fullName">שם מלא <span class="required">*</span></label>
+              <div class="field__wrapper">
+                <input
+                  class="field__input"
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  placeholder="ישראל ישראלי"
+                  autocomplete="name"
+                  required
+                />
+                <span class="field__icon">👤</span>
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="email">דוא"ל <span class="required">*</span></label>
+              <div class="field__wrapper">
+                <input
+                  class="field__input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="israel@example.com"
+                  autocomplete="email"
+                  required
+                />
+                <span class="field__icon">✉️</span>
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" for="phone">טלפון</label>
+              <div class="field__wrapper">
+                <input
+                  class="field__input"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="050-000-0000"
+                  autocomplete="tel"
+                />
+                <span class="field__icon">📞</span>
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="subject">נושא <span class="required">*</span></label>
+              <div class="field__wrapper field__wrapper--select">
+                <select class="field__input field__select" id="subject" name="subject" required>
+                  <option value="" disabled selected>בחרו נושא...</option>
+                  <option value="general">פנייה כללית</option>
+                  <option value="support">תמיכה טכנית</option>
+                  <option value="sales">מכירות</option>
+                  <option value="partnership">שיתוף פעולה</option>
+                  <option value="other">אחר</option>
+                </select>
+                <span class="field__icon">📋</span>
+              </div>
+              <span class="field__error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="message">הודעה <span class="required">*</span></label>
+            <div class="field__wrapper field__wrapper--textarea">
+              <textarea
+                class="field__input field__textarea"
+                id="message"
+                name="message"
+                placeholder="כתבו את הודעתכם כאן..."
+                rows="5"
+                required
+                maxlength="1000"
+              ></textarea>
+            </div>
+            <div class="field__footer">
+              <span class="field__error" role="alert"></span>
+              <span class="char-count"><span id="charCount">0</span>/1000</span>
+            </div>
+          </div>
+
+          <div class="field field--full field--checkbox">
+            <label class="checkbox-label">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span class="checkbox-custom"></span>
+              <span class="checkbox-text">
+                קראתי ואני מסכים/מסכימה ל<a href="#" class="link">תנאי השימוש</a>
+                ול<a href="#" class="link">מדיניות הפרטיות</a>
+                <span class="required">*</span>
+              </span>
+            </label>
+            <span class="field__error" role="alert" id="consentError"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="submitBtn">
+              <span class="btn__label">שלח הודעה</span>
+              <span class="btn__spinner" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+              </span>
+            </button>
+            <p class="form-footnote">שדות המסומנים ב-<span class="required">*</span> הם חובה</p>
+          </div>
+
+        </form>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2024 T-I-E. כל הזכויות שמורות.</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
